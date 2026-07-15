@@ -1,0 +1,61 @@
+# -----------------------------
+# Step 8: Learn Merge Rules
+# -----------------------------
+
+num_merges = 20
+merge_rules = []
+
+for i in range(num_merges):
+    pairs = get_pair_frequencies(vocab)
+
+    if not pairs:
+        break
+
+    best_pair = max(pairs, key=pairs.get)
+
+    merge_rules.append(best_pair)
+
+    vocab = merge_pair(best_pair, vocab)
+
+    print(f"Merge {i + 1}: {best_pair}")
+
+# -----------------------------
+# Step 9: Display Merge Rules
+# -----------------------------
+
+print("\nLearned Merge Rules:\n")
+
+for i, rule in enumerate(merge_rules, start=1):
+    print(f"{i}. {rule}")
+
+# -----------------------------
+# Step 10: Build Final Vocabulary
+# -----------------------------
+
+final_vocab = set()
+
+for word in vocab:
+    final_vocab.update(word.split())
+
+print("\nFinal Vocabulary:\n")
+
+for token in sorted(final_vocab):
+    print(token)
+
+print("\nVocabulary Size:", len(final_vocab))
+
+# -----------------------------
+# Step 11: Assign Token IDs
+# -----------------------------
+
+token_to_id = {}
+id_to_token = {}
+
+for idx, token in enumerate(sorted(final_vocab)):
+    token_to_id[token] = idx
+    id_to_token[idx] = token
+
+print("\nToken IDs:\n")
+
+for token, idx in token_to_id.items():
+    print(f"{idx} : {token}")
